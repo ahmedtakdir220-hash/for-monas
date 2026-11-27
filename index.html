@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>একটা ছোট্ট আবদার, Monas ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #2b1055 0%, #7597de 100%);
+            overflow: hidden;
+            padding: 20px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.96);
+            padding: 32px 24px;
+            border-radius: 24px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+        .badge {
+            display: inline-block;
+            background: #fdf2f8;
+            color: #db2777;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+        }
+        h1 {
+            color: #1f2937;
+            font-size: 22px;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        p {
+            color: #4b5563;
+            font-size: 15px;
+            line-height: 1.65;
+            margin-bottom: 24px;
+        }
+        .option-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            min-height: 48px;
+        }
+        button {
+            padding: 13px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: transform 0.15s ease, background 0.2s;
+        }
+        button:active {
+            transform: scale(0.96);
+        }
+        .choice-btn {
+            background: #fdf2f8;
+            color: #be185d;
+            border: 1.5px solid #fbcfe8;
+            width: 100%;
+        }
+        .choice-btn:hover {
+            background: #db2777;
+            color: white;
+            border-color: #db2777;
+        }
+        .primary-btn {
+            background: #db2777;
+            color: white;
+            box-shadow: 0 5px 15px rgba(219, 39, 119, 0.35);
+            border-radius: 50px;
+            padding: 13px 24px;
+        }
+        #noBtn {
+            background: #e5e7eb;
+            color: #374151;
+            border-radius: 50px;
+            padding: 13px 22px;
+            z-index: 20;
+        }
+        .summary-box {
+            background: #fdf2f8;
+            border: 1px dashed #f9a8d4;
+            border-radius: 14px;
+            padding: 15px;
+            text-align: left;
+            font-size: 14px;
+            color: #374151;
+            line-height: 1.75;
+            margin-bottom: 18px;
+        }
+        .snow-float {
+            position: absolute;
+            animation: fallDown 5s linear infinite;
+            opacity: 0.8;
+            pointer-events: none;
+            color: white;
+        }
+        @keyframes fallDown {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="mainCard">
+        <span class="badge">শুধু তোমার জন্য ✨</span>
+        <h1>হেই Monas ❄️</h1>
+        <p>অতীতের সব হিসাব-নিকাশ বা অভিমান একপাশে সরিয়ে রেখে আজ শুধু একটা ছোট্ট সত্যি কথা বলতে এলাম। আমাদের অনেক স্মৃতি থাকলেও কিছু অপূর্ণ ইচ্ছে এখনো রয়ে গেছে...</p>
+        <button class="primary-btn" onclick="stepTwo()">কী সেই ইচ্ছে? দেখো তো ✨</button>
+    </div>
+
+    <script>
+        const mainCard = document.getElementById('mainCard');
+        const choices = {};
+
+        // ধাপ ২: অপূর্ণ ইচ্ছে ও মূল প্রশ্ন (পালিয়ে যাওয়া 'না' বাটনসহ)
+        function stepTwo() {
+            mainCard.innerHTML = `
+                <span class="badge">একটা ছোট্ট আবদার ❄️</span>
+                <h1>শীতের সন্ধ্যায় একসাথে হাঁটা...</h1>
+                <p>আমাদের কখনো একসাথে শীতের সন্ধ্যায় পাশাপাশি হাঁটা হয়নি, কিংবা রাস্তার ধারের টং দোকানে দাঁড়িয়ে খাবার খাওয়া হয়নি।<br><br>সব ব্যস্ততা ভুলে একদিন বিকেলে আমার সাথে একটু হাঁটতে বের হবে, Monas?</p>
+                <div class="btn-group">
+                    <button class="primary-btn" onclick="stepThree()">হ্যাঁ, চলো যাওয়া যাক ❤️</button>
+                    <button id="noBtn">না, যাবো না 🙈</button>
+                </div>
+            `;
+
+            const noBtn = document.getElementById('noBtn');
+            function moveButton(e) {
+                if (e) e.preventDefault();
+                const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+                const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+                const x = Math.max(15, Math.random() * maxX);
+                const y = Math.max(15, Math.random() * maxY);
+                noBtn.style.position = 'fixed';
+                noBtn.style.left = x + 'px';
+                noBtn.style.top = y + 'px';
+            }
+            noBtn.addEventListener('touchstart', moveButton, { passive: false });
+            noBtn.addEventListener('mouseover', moveButton);
+        }
+
+        // ধাপ ৩: রাস্তার ধারের খাবার নির্বাচন
+        function stepThree() {
+            const noBtn = document.getElementById('noBtn');
+            if (noBtn) noBtn.style.display = 'none';
+            burstSnow(20);
+
+            mainCard.innerHTML = `
+                <span class="badge">স্পেশাল মেনু 🥟☕</span>
+                <h1>সত্যিই রাজি হলে? দারুণ! 🥰</h1>
+                <p>যেহেতু আমাদের কখনো একসাথে স্ট্রিট ফুড খাওয়া হয়নি, তাই প্রথম দিন কী দিয়ে শুরু করবে তুমিই বলো—</p>
+                <div class="option-list">
+                    <button class="choice-btn" onclick="stepFour('ঝাল ঝাল ভেলপুরি বা ফুচকা 🥟')">ঝাল ঝাল ভেলপুরি বা ফুচকা 🥟</button>
+                    <button class="choice-btn" onclick="stepFour('শীতের সন্ধ্যায় ধোঁয়া ওঠা গরম চা বা কফি ☕')">শীতের সন্ধ্যায় ধোঁয়া ওঠা গরম চা বা কফি ☕</button>
+                    <button class="choice-btn" onclick="stepFour('দুটোই চলবে, সাথে অনেক গল্প ✨')">দুটোই চলবে, সাথে অনেক গল্প ✨</button>
+                </div>
+            `;
+        }
+
+        // ধাপ ৪: সময় নির্বাচন
+        function stepFour(foodChoice) {
+            choices.food = foodChoice;
+            burstSnow(15);
+
+            mainCard.innerHTML = `
+                <span class="badge">সময় ঠিক করি 🌅</span>
+                <h1>একদম পারফেক্ট চয়েস! 💫</h1>
+                <p>তাহলে কোন দিন সন্ধ্যায় আমাদের এই অপূর্ণ ইচ্ছেটা পূরণ করবো?</p>
+                <div class="option-list">
+                    <button class="choice-btn" onclick="finalStep('আজকে বিকেলেই দেখা হোক 🌅')">আজকে বিকেলেই দেখা হোক 🌅</button>
+                    <button class="choice-btn" onclick="finalStep('আগামীকাল সন্ধ্যায় ❄️')">আগামীকাল সন্ধ্যায় ❄️</button>
+                    <button class="choice-btn" onclick="finalStep('আমি তোমাকে মেসেজ করে সময় জানাবো 💬')">আমি তোমাকে মেসেজ করে সময় জানাবো 💬</button>
+                </div>
+            `;
+        }
+
+        // ধাপ ৫: ফাইনাল মেসেজ ও সামারি
+        function finalStep(timeChoice) {
+            choices.time = timeChoice;
+            burstSnow(35);
+
+            mainCard.innerHTML = `
+                <h1>অপেক্ষায় থাকলাম, Monas! ❤️✨</h1>
+                <div class="summary-box">
+                    <b>• আমাদের প্ল্যান:</b> শীতের সন্ধ্যায় একসাথে হাঁটা ❄️<br>
+                    <b>• স্পেশাল ট্রিট:</b> ${choices.food}<br>
+                    <b>• সময়:</b> ${choices.time}
+                </div>
+                <p style="margin-bottom: 0;">এই পেজটার একটা <b>স্ক্রিনশট</b> নিয়ে আমাকে পাঠিয়ে দিও! তোমার উত্তরের অপেক্ষায় থাকলাম।<br><br>— ইতি, <b>Takdir</b> 🤍</p>
+            `;
+        }
+
+        // ব্যাকগ্রাউন্ডে তুষারকণা ও তারা ওড়ানো
+        const icons = ['❄️', '✨', '🤍', '🍂'];
+        function createSnow() {
+            const el = document.createElement('div');
+            el.classList.add('snow-float');
+            el.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            el.style.fontSize = (Math.random() * 10 + 14) + 'px';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 6000);
+        }
+
+        function burstSnow(count) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(createSnow, i * 60);
+            }
+        }
+
+        setInterval(createSnow, 500);
+    </script>
+</body>
+</html>
